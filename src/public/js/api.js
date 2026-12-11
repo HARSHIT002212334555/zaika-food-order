@@ -2,7 +2,7 @@
 // - Uses real Node.js + SQLite backend (/api/*) when running locally or on a Node host.
 // - Automatically falls back to a full LocalStorage engine when hosted on static GitHub Pages.
 
-const LS_MENU_KEY = 'zaika_static_menu_v2';
+const LS_MENU_KEY = 'zaika_static_menu_v3';
 const LS_ORDERS_KEY = 'zaika_static_orders_v1';
 
 const SEED_CATEGORIES = [
@@ -135,6 +135,30 @@ const SEED_ITEMS = [
     image_url: './images/dishes/crispy-burger.svg',
     variants: [{ name: 'Single Patty', priceDelta: 0 }, { name: 'Double Cheese Burger', priceDelta: 90 }],
     addons: [{ name: 'Salted French Fries', price: 85 }, { name: 'Extra Cheddar Slice', price: 35 }],
+  },
+  {
+    id: 16, category_id: 'desserts', name: 'Saffron Kesar Rasmalai',
+    description: 'Soft cottage cheese patties soaked in chilled saffron-cardamom rabri, topped with pistachios and rose petals.',
+    price: 149, dietary: 'veg', spice_level: 0, prep_minutes: 5, rating: 4.9, is_bestseller: true, is_available: true,
+    image_url: './images/dishes/rasmalai.svg',
+    variants: [{ name: '2 Pieces', priceDelta: 0 }, { name: '4 Pieces Family Pack', priceDelta: 130 }],
+    addons: [{ name: 'Extra Saffron Rabri', price: 40 }],
+  },
+  {
+    id: 17, category_id: 'desserts', name: 'Hot Chocolate Lava Cake',
+    description: 'Warm baked dark chocolate cake with a rich molten fudge center, served fresh out of the oven.',
+    price: 169, dietary: 'veg', spice_level: 0, prep_minutes: 10, rating: 4.9, is_bestseller: true, is_available: true,
+    image_url: './images/dishes/choco-lava.svg',
+    variants: [{ name: 'Warm Single Cake', priceDelta: 0 }, { name: 'With Vanilla Ice Cream', priceDelta: 55 }],
+    addons: [{ name: 'Hot Fudge Sauce', price: 35 }],
+  },
+  {
+    id: 18, category_id: 'desserts', name: 'Matka Kulfi Falooda',
+    description: 'Slow-reduced malai kulfi served in an earthen matka with rose falooda, sabja seeds, and roasted almonds.',
+    price: 139, dietary: 'veg', spice_level: 0, prep_minutes: 5, rating: 4.8, is_bestseller: false, is_available: true,
+    image_url: './images/dishes/matka-kulfi.svg',
+    variants: [{ name: 'Classic Matka', priceDelta: 0 }, { name: 'Royal Dry-Fruit Matka', priceDelta: 50 }],
+    addons: [{ name: 'Extra Rose Syrup', price: 20 }],
   },
 ];
 

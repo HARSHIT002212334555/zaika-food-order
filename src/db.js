@@ -115,9 +115,94 @@ export function createDatabase(dbPath) {
   };
 }
 
+const EXTRA_DESSERTS = [
+  {
+    category_id: 'desserts',
+    name: 'Saffron Kesar Rasmalai',
+    description: 'Soft cottage cheese patties soaked in chilled saffron-cardamom rabri, topped with pistachios and rose petals.',
+    price: 149,
+    dietary: 'veg',
+    spice_level: 0,
+    prep_minutes: 5,
+    rating: 4.9,
+    is_bestseller: 1,
+    image_url: './images/dishes/rasmalai.svg',
+    variants: [
+      { name: '2 Pieces', priceDelta: 0 },
+      { name: '4 Pieces Family Pack', priceDelta: 130 },
+    ],
+    addons: [{ name: 'Extra Saffron Rabri', price: 40 }],
+  },
+  {
+    category_id: 'desserts',
+    name: 'Hot Chocolate Lava Cake',
+    description: 'Warm baked dark chocolate cake with a rich molten fudge center, served fresh out of the oven.',
+    price: 169,
+    dietary: 'veg',
+    spice_level: 0,
+    prep_minutes: 10,
+    rating: 4.9,
+    is_bestseller: 1,
+    image_url: './images/dishes/choco-lava.svg',
+    variants: [
+      { name: 'Warm Single Cake', priceDelta: 0 },
+      { name: 'With Vanilla Ice Cream', priceDelta: 55 },
+    ],
+    addons: [{ name: 'Hot Fudge Sauce', price: 35 }],
+  },
+  {
+    category_id: 'desserts',
+    name: 'Matka Kulfi Falooda',
+    description: 'Slow-reduced malai kulfi served in an earthen matka with rose falooda, sabja seeds, and roasted almonds.',
+    price: 139,
+    dietary: 'veg',
+    spice_level: 0,
+    prep_minutes: 5,
+    rating: 4.8,
+    is_bestseller: 0,
+    image_url: './images/dishes/matka-kulfi.svg',
+    variants: [
+      { name: 'Classic Matka', priceDelta: 0 },
+      { name: 'Royal Dry-Fruit Matka', priceDelta: 50 },
+    ],
+    addons: [{ name: 'Extra Rose Syrup', price: 20 }],
+  },
+];
+
+function ensureExtraDesserts(db) {
+  const existsStmt = db.prepare('SELECT id FROM menu_items WHERE name = ?');
+  const insertStmt = db.prepare(`
+    INSERT INTO menu_items (
+      category_id, name, description, price, dietary, spice_level,
+      prep_minutes, rating, is_bestseller, image_url, variants_json, addons_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  for (const item of EXTRA_DESSERTS) {
+    if (!existsStmt.get(item.name)) {
+      insertStmt.run(
+        item.category_id,
+        item.name,
+        item.description,
+        item.price,
+        item.dietary,
+        item.spice_level,
+        item.prep_minutes,
+        item.rating,
+        item.is_bestseller,
+        item.image_url,
+        JSON.stringify(item.variants),
+        JSON.stringify(item.addons)
+      );
+    }
+  }
+}
+
 function seedIfEmpty(db) {
   const count = db.prepare('SELECT COUNT(*) AS count FROM categories').get().count;
-  if (count > 0) return;
+  if (count > 0) {
+    ensureExtraDesserts(db);
+    return;
+  }
 
   const categories = [
     ['pizza_burgers', 'Pizza & Burgers', '🍕', 1],
@@ -410,6 +495,7 @@ function seedIfEmpty(db) {
         { name: 'Extra Cheddar Slice', price: 35 },
       ],
     },
+    ...EXTRA_DESSERTS,
   ];
 
   const insertItem = db.prepare(`
