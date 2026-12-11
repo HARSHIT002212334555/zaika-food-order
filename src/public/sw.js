@@ -1,8 +1,8 @@
-const CACHE_NAME = 'zaika-shell-v3';
+const CACHE_NAME = 'zaika-shell-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './css/styles.css?v=3',
+  './css/styles.css?v=4',
   './js/app.js',
   './js/api.js',
   './js/components.js',

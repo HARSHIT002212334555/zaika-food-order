@@ -33,13 +33,33 @@ export function renderMenuView(state) {
 
   return `
     <section class="hero-banner">
-      <div class="hero-tag">🔥 Fresh from the Tandoor &amp; Handi</div>
-      <h1 class="hero-title">Order Authentic Flavours on Mobile, Tablet &amp; Desktop</h1>
-      <p class="hero-desc">${escapeHtml(modeHint)}</p>
-      <div class="hero-meta-row">
-        <span class="hero-chip">⭐ 4.8 Rated Kitchen</span>
-        <span class="hero-chip">🏷️ Use WELCOME20 for 20% off</span>
-        <span class="hero-chip">⚡ Live Order Tracking</span>
+      <div class="hero-content">
+        <div class="hero-tag">🔥 Fresh from the Tandoor, Handi &amp; Wood-Fired Oven</div>
+        <h1 class="hero-title">Order Authentic Flavours on Mobile, Tablet &amp; Desktop</h1>
+        <p class="hero-desc">${escapeHtml(modeHint)}</p>
+        <div class="hero-meta-row">
+          <span class="hero-chip">⭐ 4.8 Rated Kitchen</span>
+          <span class="hero-chip">🏷️ Use WELCOME20 for 20% off</span>
+          <span class="hero-chip">⚡ Live Order Tracking</span>
+        </div>
+      </div>
+      <div class="hero-gallery" aria-hidden="true">
+        <div class="hero-photo-card">
+          <img src="./images/dishes/margherita-pizza.jpg" alt="Wood-Fired Pizza" />
+          <span>Pizza</span>
+        </div>
+        <div class="hero-photo-card">
+          <img src="./images/dishes/dum-biryani.jpg" alt="Hyderabadi Dum Biryani" />
+          <span>Biryani</span>
+        </div>
+        <div class="hero-photo-card">
+          <img src="./images/dishes/butter-chicken.jpg" alt="Old Delhi Butter Chicken" />
+          <span>Curries</span>
+        </div>
+        <div class="hero-photo-card">
+          <img src="./images/dishes/paneer-tikka.jpg" alt="Paneer Tikka Angara" />
+          <span>Tandoor</span>
+        </div>
       </div>
     </section>
 
@@ -52,7 +72,7 @@ export function renderMenuView(state) {
               id="menu-search-input"
               class="search-input"
               type="search"
-              placeholder="Search biryani, paneer, naan, lassi..."
+              placeholder="Search pizza, biryani, burger, paneer, naan..."
               value="${escapeHtml(searchQuery)}"
             />
           </div>
@@ -131,7 +151,10 @@ function renderDishCard(item, cart) {
       </div>
 
       <div class="dish-media">
-        <img class="dish-img" src="${escapeHtml(item.image_url?.startsWith('/') ? `.${item.image_url}` : item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+        <div class="dish-img-wrap">
+          <img class="dish-img" src="${escapeHtml(item.image_url?.startsWith('/') ? `.${item.image_url}` : item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          <span class="dish-photo-rating">★ ${Number(item.rating || 4.7).toFixed(1)}</span>
+        </div>
         <div class="dish-action-wrap">
           ${
             !item.is_available
@@ -489,9 +512,12 @@ export function renderCustomizeModal(item, draft) {
 
   return `
     <div class="modal-header">
-      <div>
-        <h2 class="modal-title">${escapeHtml(item.name)}</h2>
-        <div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${escapeHtml(item.description)}</div>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <img class="modal-dish-thumb" src="${escapeHtml(item.image_url?.startsWith('/') ? `.${item.image_url}` : item.image_url)}" alt="${escapeHtml(item.name)}" />
+        <div>
+          <h2 class="modal-title">${escapeHtml(item.name)}</h2>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:4px;">${escapeHtml(item.description)}</div>
+        </div>
       </div>
       <button class="close-btn" data-close-modal aria-label="Close">✕</button>
     </div>

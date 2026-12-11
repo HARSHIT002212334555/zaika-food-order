@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFEAD5" />
+      <stop offset="100%" stop-color="#F6C89F" />
+    </radialGradient>
+    <linearGradient id="bunTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F4A259" />
+      <stop offset="65%" stop-color="#D97724" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+    <linearGradient id="patty" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F" />
+      <stop offset="100%" stop-color="#451A03" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)" />
+  <ellipse cx="200" cy="318" rx="135" ry="26" fill="rgba(69,26,3,0.18)" />
+  <rect x="85" y="272" width="230" height="38" rx="18" fill="#C26D27" />
+  <rect x="85" y="266" width="230" height="16" rx="8" fill="#E3974F" />
+  <rect x="78" y="228" width="244" height="42" rx="20" fill="url(#patty)" />
+  <path d="M84 228 L316 228 L295 256 L262 236 L220 262 L180 234 L132 258 Z" fill="#FACC15" />
+  <path d="M76 218 Q105 202 135 218 T195 218 T255 218 T324 218 Q318 236 286 232 T222 232 T158 232 T76 218 Z" fill="#22C55E" />
+  <rect x="96" y="198" width="96" height="16" rx="8" fill="#DC2626" />
+  <rect x="206" y="198" width="98" height="16" rx="8" fill="#EF4444" />
+  <path d="M84 196 C84 112, 316 112, 316 196 Z" fill="url(#bunTop)" />
+  <ellipse cx="150" cy="146" rx="7" ry="3.5" transform="rotate(-18 150 146)" fill="#FEF3C7" />
+  <ellipse cx="200" cy="134" rx="7" ry="3.5" transform="rotate(8 200 134)" fill="#FEF3C7" />
+  <ellipse cx="248" cy="148" rx="7" ry="3.5" transform="rotate(22 248 148)" fill="#FEF3C7" />
+  <ellipse cx="176" cy="164" rx="7" ry="3.5" transform="rotate(-8 176 164)" fill="#FEF3C7" />
+  <ellipse cx="228" cy="166" rx="7" ry="3.5" transform="rotate(14 228 166)" fill="#FEF3C7" />
+</svg>

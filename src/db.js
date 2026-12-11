@@ -120,12 +120,13 @@ function seedIfEmpty(db) {
   if (count > 0) return;
 
   const categories = [
-    ['starters', 'Starters & Kebabs', '🍢', 1],
-    ['mains', 'Signature Curries', '🍛', 2],
-    ['biryani', 'Biryani & Bowls', '🍚', 3],
-    ['breads', 'Tandoori Breads', '🫓', 4],
-    ['drinks', 'Coolers & Chai', '🥤', 5],
-    ['desserts', 'Desserts', '🍮', 6],
+    ['pizza_burgers', 'Pizza & Burgers', '🍕', 1],
+    ['starters', 'Starters & Kebabs', '🍢', 2],
+    ['mains', 'Signature Curries', '🍛', 3],
+    ['biryani', 'Biryani & Bowls', '🍚', 4],
+    ['breads', 'Tandoori Breads', '🫓', 5],
+    ['drinks', 'Coolers & Chai', '🥤', 6],
+    ['desserts', 'Desserts', '🍮', 7],
   ];
 
   const insertCat = db.prepare('INSERT INTO categories (id, name, icon, sort_order) VALUES (?, ?, ?, ?)');
@@ -144,7 +145,7 @@ function seedIfEmpty(db) {
       prep_minutes: 15,
       rating: 4.8,
       is_bestseller: 1,
-      image_url: '/images/dishes/paneer-tikka.svg',
+      image_url: './images/dishes/paneer-tikka.jpg',
       variants: [
         { name: 'Half (6 pcs)', priceDelta: 0 },
         { name: 'Full (10 pcs)', priceDelta: 140 },
@@ -165,7 +166,7 @@ function seedIfEmpty(db) {
       prep_minutes: 12,
       rating: 4.6,
       is_bestseller: 0,
-      image_url: '/images/dishes/crispy-corn.svg',
+      image_url: './images/dishes/crispy-corn.jpg',
       variants: [{ name: 'Regular Bowl', priceDelta: 0 }],
       addons: [{ name: 'Schezwan Dip', price: 30 }],
     },
@@ -179,7 +180,7 @@ function seedIfEmpty(db) {
       prep_minutes: 18,
       rating: 4.9,
       is_bestseller: 1,
-      image_url: '/images/dishes/chicken-kebab.svg',
+      image_url: './images/dishes/chicken-kebab.jpg',
       variants: [
         { name: '6 Pieces', priceDelta: 0 },
         { name: '10 Pieces', priceDelta: 160 },
@@ -199,7 +200,7 @@ function seedIfEmpty(db) {
       prep_minutes: 20,
       rating: 4.9,
       is_bestseller: 1,
-      image_url: '/images/dishes/butter-chicken.svg',
+      image_url: './images/dishes/butter-chicken.jpg',
       variants: [
         { name: 'Half (Boneless)', priceDelta: 0 },
         { name: 'Full Family Bowl', priceDelta: 190 },
@@ -219,7 +220,7 @@ function seedIfEmpty(db) {
       prep_minutes: 15,
       rating: 4.8,
       is_bestseller: 1,
-      image_url: '/images/dishes/dal-makhani.svg',
+      image_url: './images/dishes/dal-makhani.svg',
       variants: [
         { name: 'Regular (350ml)', priceDelta: 0 },
         { name: 'Large (600ml)', priceDelta: 130 },
@@ -239,7 +240,7 @@ function seedIfEmpty(db) {
       prep_minutes: 16,
       rating: 4.7,
       is_bestseller: 0,
-      image_url: '/images/dishes/kadai-paneer.svg',
+      image_url: './images/dishes/kadai-paneer.jpg',
       variants: [
         { name: 'Regular', priceDelta: 0 },
         { name: 'Large', priceDelta: 140 },
@@ -256,7 +257,7 @@ function seedIfEmpty(db) {
       prep_minutes: 22,
       rating: 4.9,
       is_bestseller: 1,
-      image_url: '/images/dishes/dum-biryani.svg',
+      image_url: './images/dishes/dum-biryani.jpg',
       variants: [
         { name: 'Chicken Dum (Single)', priceDelta: 0 },
         { name: 'Chicken Dum (Jumbo)', priceDelta: 180 },
@@ -277,7 +278,7 @@ function seedIfEmpty(db) {
       prep_minutes: 18,
       rating: 4.6,
       is_bestseller: 0,
-      image_url: '/images/dishes/veg-biryani.svg',
+      image_url: './images/dishes/veg-biryani.jpg',
       variants: [
         { name: 'Single Handi', priceDelta: 0 },
         { name: 'Family Handi', priceDelta: 150 },
@@ -297,7 +298,7 @@ function seedIfEmpty(db) {
       prep_minutes: 8,
       rating: 4.8,
       is_bestseller: 1,
-      image_url: '/images/dishes/garlic-naan.svg',
+      image_url: './images/dishes/garlic-naan.jpg',
       variants: [
         { name: '1 Piece', priceDelta: 0 },
         { name: 'Pack of 3', priceDelta: 135 },
@@ -314,7 +315,7 @@ function seedIfEmpty(db) {
       prep_minutes: 10,
       rating: 4.7,
       is_bestseller: 0,
-      image_url: '/images/dishes/parotta.svg',
+      image_url: './images/dishes/parotta.jpg',
       variants: [
         { name: '1 Piece', priceDelta: 0 },
         { name: 'Pack of 2', priceDelta: 60 },
@@ -331,7 +332,7 @@ function seedIfEmpty(db) {
       prep_minutes: 5,
       rating: 4.9,
       is_bestseller: 1,
-      image_url: '/images/dishes/mango-lassi.svg',
+      image_url: './images/dishes/mango-lassi.jpg',
       variants: [
         { name: 'Regular (300ml)', priceDelta: 0 },
         { name: 'Tall Kulhad (450ml)', priceDelta: 50 },
@@ -348,7 +349,7 @@ function seedIfEmpty(db) {
       prep_minutes: 5,
       rating: 4.6,
       is_bestseller: 0,
-      image_url: '/images/dishes/shikanji.svg',
+      image_url: './images/dishes/shikanji.jpg',
       variants: [{ name: 'Chilled Glass', priceDelta: 0 }],
       addons: [{ name: 'Chia Seeds', price: 20 }],
     },
@@ -362,12 +363,52 @@ function seedIfEmpty(db) {
       prep_minutes: 7,
       rating: 4.9,
       is_bestseller: 1,
-      image_url: '/images/dishes/gulab-jamun.svg',
+      image_url: './images/dishes/gulab-jamun.jpg',
       variants: [
         { name: '2 Pieces', priceDelta: 0 },
         { name: 'With Vanilla Ice Cream', priceDelta: 60 },
       ],
       addons: [],
+    },
+    {
+      category_id: 'pizza_burgers',
+      name: 'Margherita Wood-Fired Pizza',
+      description: 'Hand-stretched Neapolitan crust topped with San Marzano tomato sauce, bubbling mozzarella, and fresh basil.',
+      price: 319,
+      dietary: 'veg',
+      spice_level: 0,
+      prep_minutes: 16,
+      rating: 4.9,
+      is_bestseller: 1,
+      image_url: './images/dishes/margherita-pizza.jpg',
+      variants: [
+        { name: 'Regular (9 inch)', priceDelta: 0 },
+        { name: 'Medium (12 inch)', priceDelta: 150 },
+      ],
+      addons: [
+        { name: 'Extra Mozzarella Cheese', price: 65 },
+        { name: 'Jalapenos & Olives', price: 45 },
+      ],
+    },
+    {
+      category_id: 'pizza_burgers',
+      name: 'Crispy Peri-Peri Burger',
+      description: 'Crunchy golden patty layered with melted cheddar, crisp iceberg lettuce, tomatoes, and smoky peri-peri sauce.',
+      price: 229,
+      dietary: 'non_veg',
+      spice_level: 2,
+      prep_minutes: 14,
+      rating: 4.8,
+      is_bestseller: 1,
+      image_url: './images/dishes/crispy-burger.svg',
+      variants: [
+        { name: 'Single Patty', priceDelta: 0 },
+        { name: 'Double Cheese Burger', priceDelta: 90 },
+      ],
+      addons: [
+        { name: 'Salted French Fries', price: 85 },
+        { name: 'Extra Cheddar Slice', price: 35 },
+      ],
     },
   ];
 
