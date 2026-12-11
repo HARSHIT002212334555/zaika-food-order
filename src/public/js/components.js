@@ -131,7 +131,7 @@ function renderDishCard(item, cart) {
       </div>
 
       <div class="dish-media">
-        <img class="dish-img" src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+        <img class="dish-img" src="${escapeHtml(item.image_url?.startsWith('/') ? `.${item.image_url}` : item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy" />
         <div class="dish-action-wrap">
           ${
             !item.is_available

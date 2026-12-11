@@ -1,3 +1,4 @@
+import { apiRequest, isStaticHostMode } from './api.js';
 import {
   renderAddDishModal,
   renderCartPanel,
@@ -96,15 +97,7 @@ function showToast(message) {
 }
 
 async function apiFetch(url, options = {}) {
-  const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
-    ...options,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || data.message || `Request failed (${res.status})`);
-  }
-  return data;
+  return apiRequest(url, options);
 }
 
 async function loadMenu() {
@@ -719,9 +712,13 @@ function setupEventListeners() {
   });
 }
 
-function connectLiveStream() {
+async function connectLiveStream() {
   const dot = document.getElementById('live-dot');
-  const source = new EventSource('/api/stream');
+  if (await isStaticHostMode()) {
+    dot?.classList.add('connected');
+    return;
+  }
+  const source = new EventSource('./api/stream');
 
   source.addEventListener('connected', () => {
     dot?.classList.add('connected');
@@ -768,7 +765,7 @@ async function init() {
   render();
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 }
 

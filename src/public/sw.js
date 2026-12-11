@@ -1,13 +1,14 @@
-const CACHE_NAME = 'zaika-shell-v2';
+const CACHE_NAME = 'zaika-shell-v3';
 const SHELL_ASSETS = [
-  '/',
-  '/index.html',
-  '/css/styles.css',
-  '/js/app.js',
-  '/js/components.js',
-  '/js/formatters.js',
-  '/manifest.json',
-  '/icons/app-icon.svg',
+  './',
+  './index.html',
+  './css/styles.css?v=3',
+  './js/app.js',
+  './js/api.js',
+  './js/components.js',
+  './js/formatters.js',
+  './manifest.json',
+  './icons/app-icon.svg',
 ];
 
 self.addEventListener('install', (event) => {

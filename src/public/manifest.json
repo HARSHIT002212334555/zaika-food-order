@@ -2,14 +2,14 @@
   "name": "Zaika Express — Restaurant Food Ordering",
   "short_name": "Zaika Express",
   "description": "Order fresh Indian & tandoori food for delivery, dine-in, or pickup.",
-  "start_url": "/",
+  "start_url": ".",
   "display": "standalone",
   "background_color": "#faf7f2",
   "theme_color": "#e25822",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icons/app-icon.svg",
+      "src": "./icons/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
