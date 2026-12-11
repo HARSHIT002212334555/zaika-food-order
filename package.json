@@ -1,0 +1,14 @@
+{
+  "name": "zaika-food-order",
+  "version": "1.0.0",
+  "description": "Full-stack mobile-first restaurant food ordering PWA with live kitchen dashboard and SQLite persistence",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
