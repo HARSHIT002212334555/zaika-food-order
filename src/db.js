@@ -195,6 +195,7 @@ function ensureExtraDesserts(db) {
       );
     }
   }
+  db.prepare("UPDATE menu_items SET image_url = './images/dishes/crispy-burger.jpg' WHERE name = 'Crispy Peri-Peri Burger'").run();
 }
 
 function seedIfEmpty(db) {
@@ -485,7 +486,7 @@ function seedIfEmpty(db) {
       prep_minutes: 14,
       rating: 4.8,
       is_bestseller: 1,
-      image_url: './images/dishes/crispy-burger.svg',
+      image_url: './images/dishes/crispy-burger.jpg',
       variants: [
         { name: 'Single Patty', priceDelta: 0 },
         { name: 'Double Cheese Burger', priceDelta: 90 },

@@ -2,7 +2,7 @@
 // - Uses real Node.js + SQLite backend (/api/*) when running locally or on a Node host.
 // - Automatically falls back to a full LocalStorage engine when hosted on static GitHub Pages.
 
-const LS_MENU_KEY = 'zaika_static_menu_v3';
+const LS_MENU_KEY = 'zaika_static_menu_v4';
 const LS_ORDERS_KEY = 'zaika_static_orders_v1';
 
 const SEED_CATEGORIES = [
@@ -132,7 +132,7 @@ const SEED_ITEMS = [
     id: 15, category_id: 'pizza_burgers', name: 'Crispy Peri-Peri Burger',
     description: 'Crunchy golden patty layered with melted cheddar, crisp iceberg lettuce, tomatoes, and smoky peri-peri sauce.',
     price: 229, dietary: 'non_veg', spice_level: 2, prep_minutes: 14, rating: 4.8, is_bestseller: true, is_available: true,
-    image_url: './images/dishes/crispy-burger.svg',
+    image_url: './images/dishes/crispy-burger.jpg',
     variants: [{ name: 'Single Patty', priceDelta: 0 }, { name: 'Double Cheese Burger', priceDelta: 90 }],
     addons: [{ name: 'Salted French Fries', price: 85 }, { name: 'Extra Cheddar Slice', price: 35 }],
   },

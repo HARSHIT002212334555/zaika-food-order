@@ -57,8 +57,8 @@ export function renderMenuView(state) {
           <span>Curries</span>
         </div>
         <div class="hero-photo-card">
-          <img src="./images/dishes/paneer-tikka.jpg" alt="Paneer Tikka Angara" />
-          <span>Tandoor</span>
+          <img src="./images/dishes/crispy-burger.jpg" alt="Crispy Peri-Peri Burger" />
+          <span>Burger</span>
         </div>
       </div>
     </section>
